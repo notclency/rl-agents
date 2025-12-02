@@ -1,0 +1,27 @@
+1) If you tried to solve cartpole using a tabular approach (e.g. Q-learning or model-based RL), how big would the state space be?
+
+Solving the CartPole problem using a tabular approach like Q-learning, the state space would be quite large
+due to the continuous nature of the environment. This problem consists of four variables, cart position, cart
+velocity, pole angle, and pole velocity. This large state space makes tabular approaches computationally
+expensive and inefficient.
+
+2) If you tried to solve tic-tac-toe using function approximation, what approach would you use? Include enough detail to show that you've thought it through.
+
+Using function approximation to solve the game of tictactoe, I would store the board as a vector of 9 where
+1 indicates a placement for X, -1 for O, and 0 for empty cell just like the current tictactoe env, then I
+would use a neural network to assign the Q tables for the joint states and actions. The model would
+receive state-action features like the current board state and potential winning moves. I would update
+parameters using gradient descent based on the temporal difference error. Also, I would use an Epsilon
+greedy exploration strategy to ensure a balance between exploration and exploitation learned.
+
+
+3) Describe an experience you had while working on this assignment in which you learned something.
+
+Working on the tic-tac-toe part of this assignment, I realized that the next state after X's move is actually
+determined by O's response, not just by X's move itself. Initially, I was only considering X's moves when
+evaluating the Q-values, but I learned that the Q-learning agent also needs to account for the opponent's
+strategy and how it impacts the future state. Also, working on the cartpole I learned adjusting the
+learning rate and tracking the best-performing episode helped in stabilizing the learning process,
+preventing the agent from "forgetting" its successful strategies as it continued to explore.
+This helped us understand the importance of balancing exploration and exploitation in reinforcement learning
+and how fine-tuning parameters can significantly impact the agent's ability to learn effectively over time.
